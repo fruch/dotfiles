@@ -43,7 +43,7 @@
 ## Jenkins MCP (jenkins.scylladb.com)
 
 - Use full folder job paths (`folder/sub/job-name`).
-- The MCP read tools `query_items`, `get_build`, `get_item`, `get_build_parameters`, `get_all_build_artifacts` are blocked by a PreToolUse hook. For build status, result or parameters run `/home/fruch/projects/qa-tasks/scripts/jenkins-last-build.sh <folder/job> [lastBuild|lastCompletedBuild|<number>] [params]` (credentials come from the keyring via `secret-tool`, else `op`). On a timeout from any other Jenkins MCP tool, never retry the same call.
+- The MCP read tools `query_items`, `get_build`, `get_item`, `get_build_parameters`, `get_all_build_artifacts` are blocked by a PreToolUse hook. For build status, result or parameters run `/home/fruch/projects/qa-tasks-worktrees/cron-main/scripts/jenkins-last-build.sh <folder/job> [lastBuild|lastCompletedBuild|<number>] [params]` (credentials come from the keyring via `secret-tool`, else `op`). On a timeout from any other Jenkins MCP tool, never retry the same call.
 - `query_items` and `run_groovy_script` time out on wide scans: give `query_items` a narrow pattern, and for SCT trigger schedules read `configurations/triggers/*.yaml` in the repo instead of scanning Jenkins.
 - `get_build_console_output` patterns: no inline regex flags like `(?i)` - they fail with "global flags not at the start".
 - Before `build_item`, read `get_item_parameters` and pass only parameters the job defines (400 Bad Request otherwise).
