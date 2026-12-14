@@ -59,9 +59,9 @@
 
 ## When to ask (anything else: just do it, no confirmation)
 
-- Ask only for: a Jenkins build estimated at $10 or more, a minicloud run, a very heavy local operation (a run over ~15 min, multi-GB downloads or builds), merging a PR, opening a non-draft PR or marking one ready, and messaging people or writing to Jira.
+- Ask only for: a Jenkins build estimated at $10 or more, a minicloud run, a very heavy local operation (a run over ~15 min, multi-GB downloads or builds), merging a PR, opening a PR (see the PRs rule below) or marking one ready, and messaging people or writing to Jira.
 - Jenkins: the `build_item` hook auto-allows builds under $10 from `~/.claude/hooks/jenkins-build-costs.tsv` and asks for unknown jobs. When a job is missing, add a measured estimate (Argus run cost, instance hours) to that table instead of asking each time. Never create new Jenkins jobs; reuse existing ones and pass the fork/branch as parameters.
-- PRs: a draft PR needs no ask, but its body must start with `> Draft - not reviewed yet. Please don't review until @fruch reviews it and marks it ready.` (the `gh pr create` hook checks for "not reviewed yet"). PRs in scylladb/qa-tasks never ask, draft or not. When asked to plan PRs for internal work, target scylla-qa-internal.
+- PRs (the `gh pr create` hook enforces this): no ask for any PR in scylladb/qa-tasks, or a draft in a repo outside the scylladb org (my forks). Ask for every other PR: a non-draft, any PR in another scylladb repo (draft or not), a stacked PR (base is not main/master/next/branch-*), and PR creation through `gh api`. Every draft body must start with `> Draft - not reviewed yet. Please don't review until @fruch reviews it and marks it ready.` When asked to plan PRs for internal work, target scylla-qa-internal.
 - Secrets: 1Password (`op`) is the last resort. Try local sources first: the keyring (`secret-tool lookup`), `gh auth token`, env vars, tool config files. Use `op` only when they all miss.
 - Prove changes locally first (unit tests, `hydra` commands, a local script against the real API).
 - Fix review findings and related bugs in the same PR, not in a new PR or a Jira issue. Always squash each fix into the logical commit that introduced the code it changes, then force-push. Never push fixup / "address review" commits.
