@@ -177,7 +177,8 @@ export PATH=/home/fruch/bin:$PATH
 [[ -e "/home/fruch/lib/oracle-cli/lib/python3.12/site-packages/oci_cli/bin/oci_autocomplete.sh" ]] && source "/home/fruch/lib/oracle-cli/lib/python3.12/site-packages/oci_cli/bin/oci_autocomplete.sh"
 # Disabled 1Password AWS CLI plugin (op plugin) — the aws() wrapper routed
 # every `aws` call through `op plugin run`. Re-enable by uncommenting.
-# source /home/fruch/.config/op/plugins.sh. "/home/fruch/.deno/env"
+# source /home/fruch/.config/op/plugins.sh
+. "/home/fruch/.deno/env"
 source /home/fruch/.local/share/bash-completion/completions/deno.bash
 
 # Added by the Qodo CLI installer
