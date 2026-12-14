@@ -11,6 +11,7 @@
 - Read a file in the same turn right before its first Edit or Write, even if you read it earlier in the session (read-state is lost on compaction, new user messages, branch switches and Bash changes). Edit by absolute path inside the current worktree; Glob or Read a path from an earlier step before using it. When Glob is not available (cron, headless and some interactive sessions), use `find` once instead of retrying it.
 - When I say list, show, draft or review, produce that artifact only: no test runs, no jobs, no scheduling, no loops. One run is enough unless I ask for more. Don't set up polling or /loop for status - I ask when I want it.
 - Do only what I asked: no email drafts, Slack, new Jenkins jobs, extra runs or second artifacts unless I ask. A new side project or tool never starts inside an existing repo or worktree (not qa-tasks, not scylla); track it in the Jira ticket or one artifact and ask before creating a repo.
+- A run or investigation prompt should end with "Done when <result>. Don't run, send or open anything else." If I leave it out, state the result you will stop at in your first reply and stop there.
 - On an Atlassian MCP `overloaded_error`, fall back to `acli` once; don't retry the MCP call.
 - After editing a hook script under `~/.claude/hooks/` (or any script a hook runs), run `bash -n <script>` before finishing. A syntax error in a PreToolUse hook makes every matching Bash call fail.
 - When the concurrent subagent limit is hit, wait for running agents to finish and queue the rest - never retry immediately.
