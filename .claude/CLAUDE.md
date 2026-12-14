@@ -12,6 +12,8 @@
 - When I say list, show, draft or review, produce that artifact only: no test runs, no jobs, no scheduling, no loops. One run is enough unless I ask for more. Don't set up polling or /loop for status - I ask when I want it.
 - Do only what I asked: no email drafts, Slack, new Jenkins jobs, extra runs or second artifacts unless I ask. A new side project or tool never starts inside an existing repo or worktree (not qa-tasks, not scylla); track it in the Jira ticket or one artifact and ask before creating a repo.
 - A run or investigation prompt should end with "Done when <result>. Don't run, send or open anything else." If I leave it out, state the result you will stop at in your first reply and stop there.
+- Never write Hebrew in the terminal: it shows reversed and I can't read it. Put Hebrew text only in an artifact or a file, and in chat describe it in English and give the link.
+- When a PR is pushed or the question changes, write the findings to the plan artifact and tell me to start a fresh session instead of continuing in this context. Long single-context sessions are where the cost and the compactions pile up.
 - On an Atlassian MCP `overloaded_error`, fall back to `acli` once; don't retry the MCP call.
 - After editing a hook script under `~/.claude/hooks/` (or any script a hook runs), run `bash -n <script>` before finishing. A syntax error in a PreToolUse hook makes every matching Bash call fail.
 - When the concurrent subagent limit is hit, wait for running agents to finish and queue the rest - never retry immediately.
@@ -21,7 +23,6 @@
 - Don't merge PRs in repos I don't own; leave merging to the owners.
 - Before a rebase or force-push, check whether another agent-manager session works on the same branch; if so, leave it to that session.
 - Push my own branches yourself - don't hand the push back to me.
-- Never message teammates (Slack, Jira comments) or update Jira unless I ask. Show me an artifact or draft first.
 - Back bug reports and root-cause claims with a local reproduction or real data, not a guess.
 
 ## GitHub and Python gotchas
@@ -44,12 +45,12 @@
 
 ## argus CLI
 
-- On a Cloudflare access challenge from `argus` ("unauthorized", "cloudflare access challenge: no Cloudflare Access token"), stop and ask me to re-authenticate (`! argus auth`). Do not retry. `argus run get` takes `--run-id <uuid>`, not a positional UUID (a positional one prints the help text). Check auth up front with `argus my-jobs todo --non-interactive > /dev/null` before a task that needs several argus calls.
+- On a Cloudflare access challenge from `argus` ("unauthorized", "cloudflare access challenge: no Cloudflare Access token"), stop and ask me to re-authenticate (`! argus auth`). Do not retry. Check auth up front with `argus my-jobs todo --non-interactive > /dev/null` before a task that needs several argus calls.
 
 ## Jenkins MCP (jenkins.scylladb.com)
 
 - Use full folder job paths (`folder/sub/job-name`).
-- The MCP read tools `query_items`, `get_build`, `get_item`, `get_build_parameters`, `get_all_build_artifacts` are blocked by a PreToolUse hook. For build status, result or parameters run `/home/fruch/projects/qa-tasks-worktrees/cron-main/scripts/jenkins-last-build.sh <folder/job> [lastBuild|lastCompletedBuild|<number>] [params]` (credentials come from the keyring via `secret-tool`, else `op`). To list a folder's jobs run `/home/fruch/bin/jenkins-list-jobs.sh <folder/sub>`. Both are allow-listed; never write an ad-hoc Jenkins script (it prompts). On a timeout from any other Jenkins MCP tool, never retry the same call.
+- For build status, result or parameters run `/home/fruch/projects/qa-tasks-worktrees/cron-main/scripts/jenkins-last-build.sh <folder/job> [lastBuild|lastCompletedBuild|<number>] [params]` (credentials come from the keyring via `secret-tool`, else `op`). To list a folder's jobs run `/home/fruch/bin/jenkins-list-jobs.sh <folder/sub>`. Both are allow-listed; never write an ad-hoc Jenkins script (it prompts). On a timeout from any other Jenkins MCP tool, never retry the same call.
 - `query_items` and `run_groovy_script` time out on wide scans: give `query_items` a narrow pattern, and for SCT trigger schedules read `configurations/triggers/*.yaml` in the repo instead of scanning Jenkins.
 - `get_build_console_output` patterns: no inline regex flags like `(?i)` - they fail with "global flags not at the start".
 - Before `build_item`, read `get_item_parameters` and pass only parameters the job defines (400 Bad Request otherwise).
@@ -57,6 +58,11 @@
 ## Skills
 
 - `fix-backport-conflicts` (SCT) is user-invoked only (`disable-model-invocation`). When it fits, ask me to run `/fix-backport-conflicts` instead of trying the Skill tool.
+
+## scylla-cluster-tests planning
+
+- Follow the repo flow one document at a time: intent.md, then spec.md, then plan.md. Do not write plan.md until I have seen the intent and the spec.
+- The claude.ai artifact of a plan is an overview with visuals (the problem, the proposed solution, the phases at a glance), not the plan text. The full explanation, phases and details go in the PR.
 
 ## When to ask (anything else: just do it, no confirmation)
 
