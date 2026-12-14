@@ -134,13 +134,52 @@ export SDM_APP_DOMAIN=app.eu.strongdm.com
 
 # opencode
 export PATH=/home/fruch/.opencode/bin:$PATH
-alias opencode='systemd-run --user --scope -p MemoryMax=8G -p MemorySwapMax=2G --description=opencode $HOME/.opencode/bin/opencode'
-alias ocx='systemd-run --user --scope -p MemoryMax=8G -p MemorySwapMax=2G --description=ocx $HOME/.opencode/bin/ocx'
+
+# npm global (user-owned prefix, avoids sudo npm installs)
+export PATH="$HOME/.npm-global/bin:$PATH"
 
 # Auto-launch zellij in foot terminal (attach or create session)
+export PATH="$HOME/.cargo/bin:$PATH"
 if [ -z "$ZELLIJ" ] && [ "$TERM" = "foot" ]; then
     if command -v zellij &>/dev/null; then
         zellij attach --create main
         exit
     fi
 fi
+
+# Override TERM for SSH connections so remote servers don't complain about foot
+ssh() {
+    TERM=xterm-256color command ssh "$@"
+}
+
+eval "$(fzf --bash)"
+
+fzf() {
+   case "$1" in
+      --bash|--zsh|--fish|--version|-h|--help|--man)
+         command fzf "$@"
+         ;;
+      *)
+         fzf-zellij "$@"
+         ;;
+   esac
+}
+eval "$(direnv hook bash)"
+
+# bun
+export BUN_INSTALL="$HOME/.bun"
+export PATH="$BUN_INSTALL/bin:$PATH"
+export PATH="$HOME/.cargo/bin:$PATH"
+export PATH="$HOME/.dev3:$PATH"
+
+export PATH=/home/fruch/bin:$PATH
+
+[[ -e "/home/fruch/lib/oracle-cli/lib/python3.12/site-packages/oci_cli/bin/oci_autocomplete.sh" ]] && source "/home/fruch/lib/oracle-cli/lib/python3.12/site-packages/oci_cli/bin/oci_autocomplete.sh"
+# Disabled 1Password AWS CLI plugin (op plugin) — the aws() wrapper routed
+# every `aws` call through `op plugin run`. Re-enable by uncommenting.
+# source /home/fruch/.config/op/plugins.sh. "/home/fruch/.deno/env"
+source /home/fruch/.local/share/bash-completion/completions/deno.bash
+
+# Added by the Qodo CLI installer
+case ":$PATH:" in *":/home/fruch/.qodo/bin:"*|*":/home/fruch/.qodo/bin/:"*) ;; *) export PATH="/home/fruch/.qodo/bin:$PATH" ;; esac
+
