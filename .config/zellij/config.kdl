@@ -124,6 +124,14 @@ keybinds clear-defaults=false {
             };
             SwitchToMode "Normal"
         }
+
+        // Keybind cheatsheet (like tmux: prefix ? = list-keys)
+        bind "?" {
+            LaunchOrFocusPlugin "file:~/.local/share/zellij/plugins/zellij_forgot.wasm" {
+                floating true
+            };
+            SwitchToMode "Normal"
+        }
     }
 
     // Alt shortcuts for quick access without prefix (convenience)
